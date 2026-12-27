@@ -1,0 +1,16 @@
+{
+  "foldIndent": true,
+  "showLineNumber": true,
+  "vimMode": true,
+  "foldHeading": true,
+  "readableLineLength": true,
+  "showIndentGuide": true,
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "2",
+    "downscalePercent": 80
+  },
+  "alwaysUpdateLinks": true
+}

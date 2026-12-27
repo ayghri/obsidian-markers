@@ -1,9 +1,9 @@
 {
   "name": "vim-markers",
-  "description": "Obsidian plugin. main.js is the source.",
+  "description": "Obsidian plugin in plain JavaScript, so the build only copies the source.",
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "node --check main.js"
+    "build": "cp src/main.js main.js"
   }
 }

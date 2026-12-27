@@ -18,6 +18,9 @@ jobs:
       - name: Check that the tag matches the manifest version
         run: test "$GITHUB_REF_NAME" = "$(jq -r .version manifest.json)"
 
+      - name: Build
+        run: npm ci && npm run build
+
       - name: Attest the release files
         uses: actions/attest@v4
         with:
