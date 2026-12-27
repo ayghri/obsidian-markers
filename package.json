@@ -1,9 +1,12 @@
 {
   "name": "vim-markers",
-  "description": "Obsidian plugin in plain JavaScript, so the build only copies the source.",
+  "description": "Obsidian plugin that shows Vim marks next to the line numbers.",
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "cp src/main.js main.js"
+    "build": "esbuild src/main.js --charset=utf8 --outfile=main.js"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "0.28.2"
   }
 }
