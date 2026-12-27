@@ -1,0 +1,66 @@
+/* The gutter has no width, so it never moves the line numbers or the text. */
+.vim-markers-gutter {
+  width: 0;
+}
+
+.markdown-source-view.mod-cm6 .cm-gutter:has(.vim-markers-anchor) {
+  overflow: visible;
+}
+
+/* With line numbers off, don't let the empty gutter container add a margin. */
+.markdown-source-view.mod-cm6
+  .cm-gutters:has(> .vim-markers-gutter:only-child) {
+  margin: 0;
+}
+
+.cm-gutterElement:has(> .vim-markers-anchor) {
+  position: relative;
+}
+
+/* `top` is left unset so the anchor respects the padding Obsidian adds to
+   gutter cells on headings. */
+.vim-markers-anchor {
+  position: absolute;
+  inset-inline-end: var(--vim-markers-offset);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Without line numbers, every position works like "left". */
+.cm-lineNumbers ~ .vim-markers-gutter.is-right .vim-markers-anchor {
+  inset-inline: var(--vim-markers-offset) auto;
+}
+
+.cm-lineNumbers ~ .vim-markers-gutter.is-replace {
+  visibility: hidden;
+}
+
+.vim-markers-label {
+  display: inline-block;
+  font-family: var(--vim-markers-font);
+  font-size: var(--vim-markers-font-size);
+  font-weight: var(--vim-markers-font-weight);
+  line-height: 1;
+  color: var(--vim-markers-color);
+}
+
+.vim-markers-anchor > * + * {
+  margin-inline-start: 1px;
+}
+
+.vim-markers-more {
+  font-size: 0.75em;
+  color: var(--text-muted);
+}
+
+/* The negative margins cancel the padding, which keeps the mark on the line
+   number's baseline. */
+.is-bookmark > .vim-markers-label {
+  min-width: 1ch;
+  padding: 3px 2px 6px;
+  margin-block: -3px -6px;
+  text-align: center;
+  color: var(--vim-markers-text-color);
+  background: var(--vim-markers-color);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4px), 0 100%);
+}
