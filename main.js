@@ -33,6 +33,8 @@ const DEFAULT_SETTINGS = {
 
 /** The marks on one line. */
 class VimMarker extends GutterMarker {
+  elementClass = "vim-markers-cell";
+
   constructor(names, isGlobal, settings) {
     super();
     this.names = names;
@@ -236,6 +238,12 @@ function createExtension(plugin) {
 
     function refresh() {
       if (destroyed) return;
+      const gutters = view.dom.querySelector(".cm-gutters");
+      gutters?.classList.toggle(
+        "vim-markers-only-gutter",
+        gutters.childElementCount === 1,
+      );
+
       // `view.cm` is the adapter Obsidian's Vim mode attaches to the editor.
       if (view.cm !== adapter) {
         adapter?.off("vim-command-done", scheduleRefresh);

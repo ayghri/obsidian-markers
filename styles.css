@@ -3,17 +3,17 @@
   width: 0;
 }
 
-.markdown-source-view.mod-cm6 .cm-gutter:has(.vim-markers-anchor) {
+.markdown-source-view.mod-cm6 .vim-markers-gutter,
+.markdown-source-view.mod-cm6 .cm-lineNumbers {
   overflow: visible;
 }
 
 /* With line numbers off, don't let the empty gutter container add a margin. */
-.markdown-source-view.mod-cm6
-  .cm-gutters:has(> .vim-markers-gutter:only-child) {
+.markdown-source-view.mod-cm6 .cm-gutters.vim-markers-only-gutter {
   margin: 0;
 }
 
-.cm-gutterElement:has(> .vim-markers-anchor) {
+.vim-markers-cell {
   position: relative;
 }
 
@@ -62,5 +62,12 @@
   text-align: center;
   color: var(--vim-markers-text-color);
   background: var(--vim-markers-color);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4px), 0 100%);
+  /* A rectangle above two triangles, which leave a notch at the bottom. */
+  mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - 4px),
+    linear-gradient(to bottom right, #000 calc(50% - 0.25px), transparent 50%)
+      bottom left / 50% 4px,
+    linear-gradient(to bottom left, #000 calc(50% - 0.25px), transparent 50%)
+      bottom right / 50% 4px;
+  mask-repeat: no-repeat;
 }
