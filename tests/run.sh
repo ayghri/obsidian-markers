@@ -46,7 +46,7 @@ run() {
 
 port=9333
 suites=("${@:-}")
-[ -n "${suites[0]}" ] || suites=(markers saved-marks splits review-fixes)
+[ -n "${suites[0]}" ] || suites=(markers saved-marks splits review-fixes commands)
 for suite in "${suites[@]}"; do
   run "$suite" $port 2>/dev/null &
   port=$((port + 1))

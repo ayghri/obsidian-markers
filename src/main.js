@@ -494,14 +494,25 @@ module.exports = class VimMarkersPlugin extends Plugin {
 
       this.registerEvent(this.app.vault.on("rename", () => this.saveMarks()));
       this.registerEvent(
-        this.app.vault.on("delete", (file) => {
-          for (const mark of this.marks) {
-            if (mark.file === file) this.marks.delete(mark);
-          }
-          this.saveMarks();
-          this.refreshEditors();
-        }),
+        this.app.vault.on("delete", (file) => this.clearMarks(file)),
       );
+
+      // Any earlier, these would overwrite the saved marks before they're loaded.
+      this.addCommand({
+        id: "clear-current-note",
+        name: "Clear marks in current note",
+        checkCallback: (checking) => {
+          const file = this.app.workspace.getActiveFile();
+          if (!file) return false;
+          if (!checking) this.clearMarks(file);
+          return true;
+        },
+      });
+      this.addCommand({
+        id: "clear-all-notes",
+        name: "Clear marks in all notes",
+        callback: () => this.clearMarks(),
+      });
     });
   }
 
@@ -517,6 +528,16 @@ module.exports = class VimMarkersPlugin extends Plugin {
         ch: position.ch,
       })),
     );
+  }
+
+  /** Forgets the marks in one note, or in every note if none is given. */
+  clearMarks(file) {
+    for (const mark of this.marks) {
+      if (!file || mark.file === file) this.marks.delete(mark);
+    }
+    this.saveMarks();
+    // Editors drop their Vim marks when they see the saved ones are gone.
+    this.refreshEditors();
   }
 
   refreshEditors() {

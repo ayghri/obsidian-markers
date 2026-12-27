@@ -13,6 +13,12 @@ Press `ma` and a small bookmark with an `a` appears beside the line.
 2. Set a mark with `m` followed by a letter, digit or `_`.
 3. Jump back to it with `` ` `` or `'` followed by the same character.
 
+## Commands
+
+- **Clear marks in current note**: removes every mark in the note, local and global.
+- **Clear marks in all notes**: removes every mark in the vault, local and global.
+
+Run these from the command palette, or give them a hotkey in **Settings → Hotkeys**. They can't be undone.
 
 ## Saved marks
 
